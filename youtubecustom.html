@@ -3,66 +3,30 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JsemSlejdr – komunitní hub 24/7</title>
-  <meta name="description" content="Komunitní hub JsemSlejdr – videa, shorts, živé vysílání, ankety, merch a spolupráce. Katalog běží 24/7." />
+  <title>JsemSlejdr – komunitní hub & e-shop</title>
+  <meta name="description" content="Komunitní hub JsemSlejdr – videa, shorts, živé streamy, ankety a oficiální merch." />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="JsemSlejdr" />
-  <meta property="og:title" content="JsemSlejdr – komunitní hub 24/7" />
-  <meta property="og:description" content="Roblox RP, herní videa, živé streamy a komunitní ankety na jednom místě." />
+  <meta property="og:title" content="JsemSlejdr – komunitní hub & e-shop" />
+  <meta property="og:description" content="Roblox RP, herní videa, živé streamy a oficiální merch SLEJDR." />
   <meta property="og:url" content="https://jsemslejdrhub.pages.dev/" />
-  <meta property="og:image" content="https://jsemslejdrhub.pages.dev/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="cs_CZ" />
 
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="JsemSlejdr – komunitní hub 24/7" />
-  <meta name="twitter:description" content="Roblox RP, herní videa, živé streamy a komunitní ankety na jednom místě." />
-  <meta name="twitter:image" content="https://jsemslejdrhub.pages.dev/og-image.jpg" />
+  <meta name="twitter:title" content="JsemSlejdr – komunitní hub & e-shop" />
+  <meta name="twitter:description" content="Roblox RP, herní videa, živé streamy a merch SLEJDR." />
 
-  <!-- JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://jsemslejdrhub.pages.dev/#person",
-        "name": "JsemSlejdr",
-        "alternateName": "Slejdr",
-        "url": "https://jsemslejdrhub.pages.dev/",
-        "image": "https://jsemslejdrhub.pages.dev/og-image.jpg",
-        "sameAs": [
-          "https://www.youtube.com/@JsemSlejdr",
-          "https://www.youtube.com/@SlejdrHerni",
-          "https://www.instagram.com/jsemslejdr/",
-          "https://www.tiktok.com/@jsemslejdr"
-        ],
-        "jobTitle": "YouTube tvůrce – herní obsah a Roblox RP",
-        "email": "mailto:slejdrmanagment@gmail.com"
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://jsemslejdrhub.pages.dev/#organization",
-        "name": "JsemSlejdr",
-        "url": "https://jsemslejdrhub.pages.dev/",
-        "logo": "https://jsemslejdrhub.pages.dev/og-image.jpg",
-        "sameAs": [
-          "https://www.youtube.com/@JsemSlejdr",
-          "https://www.youtube.com/@SlejdrHerni",
-          "https://www.instagram.com/jsemslejdr/",
-          "https://www.tiktok.com/@jsemslejdr"
-        ],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "email": "slejdrmanagment@gmail.com",
-          "contactType": "spolupráce",
-          "availableLanguage": ["cs"]
-        }
-      }
+    "@type": "Person",
+    "name": "JsemSlejdr",
+    "url": "https://jsemslejdrhub.pages.dev/",
+    "sameAs": [
+      "https://www.youtube.com/@JsemSlejdr",
+      "https://www.instagram.com/jsemslejdr/",
+      "https://www.tiktok.com/@jsemslejdr"
     ]
   }
   </script>
@@ -73,11 +37,13 @@
       --card: #131722;
       --card-2: #171c2a;
       --accent: #ff0033;
+      --accent-2: #ff4d6d;
       --text: #f1f4f9;
       --muted: #a8b0c2;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
       --ok: #35d07f;
-      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      --warn: #ffb020;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
       --radius: 18px;
     }
     * { box-sizing: border-box; }
@@ -85,8 +51,8 @@
     body {
       margin: 0;
       background:
-        radial-gradient(1200px 600px at 80% -10%, rgba(255,0,51,.18), transparent 60%),
-        radial-gradient(900px 500px at 0% 20%, rgba(70,110,255,.12), transparent 60%),
+        radial-gradient(1100px 550px at 85% -10%, rgba(255,0,51,.2), transparent 60%),
+        radial-gradient(800px 450px at 0% 25%, rgba(70,110,255,.13), transparent 60%),
         var(--bg);
       color: var(--text);
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -94,399 +60,599 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
-    button, input { font: inherit; }
-    .wrap { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 0 0 64px; }
+    button, input, select, textarea { font: inherit; }
+    .wrap { width: min(1180px, 100% - 32px); margin: 0 auto; padding: 0 0 90px; }
 
-    .ticker { position: sticky; top: 0; z-index: 50; background: rgba(11,14,20,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); overflow: hidden; }
-    .ticker__inner { display: flex; align-items: center; gap: 12px; height: 46px; }
-    .ticker__label { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; height: 100%; background: var(--accent); color: #fff; font-weight: 800; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
-    .ticker__dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.4s infinite ease-in-out; }
+    /* Ticker */
+    .ticker {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11,14,20,.88); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); overflow: hidden;
+    }
+    .ticker__inner { display: flex; align-items: center; gap: 12px; height: 44px; }
+    .ticker__label {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px;
+      padding: 0 14px; height: 100%; background: var(--accent); color: #fff;
+      font-weight: 800; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .ticker__dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.4s infinite; }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-    .ticker__track { position: relative; flex: 1 1 auto; height: 100%; overflow: hidden; }
-    .ticker__move { display: flex; align-items: center; gap: 34px; height: 100%; white-space: nowrap; will-change: transform; animation: tickerMove 28s linear infinite; }
+    .ticker__track { flex: 1; overflow: hidden; height: 100%; }
+    .ticker__move {
+      display: flex; align-items: center; gap: 30px; height: 100%; white-space: nowrap;
+      animation: tickerMove 28s linear infinite; will-change: transform;
+    }
     .ticker__move:hover { animation-play-state: paused; }
     @keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .ticker__item { color: var(--muted); font-size: .9rem; }
+    .ticker__item { color: var(--muted); font-size: .88rem; }
     .ticker__item strong { color: var(--text); }
     .ticker__sep { color: var(--accent); }
 
-    .followers { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 8px; }
-    .follower-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--border); text-decoration: none; font-size: .88rem; transition: all .15s ease; }
-    .follower-pill:hover { border-color: rgba(255,0,51,.5); background: rgba(255,0,51,.08); }
-    .follower-pill__icon { width: 18px; height: 18px; display: grid; place-items: center; color: var(--accent); }
-    .follower-pill__num { font-weight: 800; }
+    /* Followers + Hero */
+    .followers { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 6px; }
+    .follower-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px;
+      border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      text-decoration: none; font-size: .86rem; transition: .15s;
+    }
+    .follower-pill:hover { border-color: rgba(255,0,51,.55); background: rgba(255,0,51,.08); }
+    .follower-pill__num { font-weight: 800; color: #fff; }
 
-    .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin: 26px 0 30px; }
-    .hero__brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .hero__logo { width: 64px; height: 64px; border-radius: 18px; flex: 0 0 auto; background: linear-gradient(135deg, var(--accent), #7a0018); display: grid; place-items: center; font-weight: 800; font-size: 26px; box-shadow: 0 10px 30px rgba(255,0,51,.35); }
-    .hero__title { margin: 0; font-size: clamp(1.4rem, 2.6vw, 2.1rem); letter-spacing: -.02em; }
-    .hero__subtitle { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
-    .btn { appearance: none; border: 1px solid transparent; border-radius: 999px; padding: 12px 18px; cursor: pointer; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease; white-space: nowrap; }
-    .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-    .btn--accent { background: var(--accent); color: #fff; box-shadow: 0 12px 30px rgba(255,0,51,.3); }
+    .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin: 22px 0 28px; }
+    .hero__brand { display: flex; align-items: center; gap: 14px; }
+    .hero__logo {
+      width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg, var(--accent), #7a0018);
+      display: grid; place-items: center; font-weight: 900; font-size: 24px;
+      box-shadow: 0 10px 28px rgba(255,0,51,.38);
+    }
+    .hero__title { margin: 0; font-size: clamp(1.35rem, 2.4vw, 2rem); letter-spacing: -.02em; }
+    .hero__subtitle { margin: 4px 0 0; color: var(--muted); font-size: .93rem; }
+
+    .btn {
+      appearance: none; border: 1px solid transparent; border-radius: 999px;
+      padding: 11px 18px; cursor: pointer; font-weight: 750; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: .15s; white-space: nowrap;
+    }
+    .btn--accent { background: var(--accent); color: #fff; box-shadow: 0 10px 26px rgba(255,0,51,.32); }
     .btn--accent:hover { background: #ff1a47; transform: translateY(-1px); }
-    .btn--ghost { background: transparent; color: var(--text); border-color: var(--border); }
-    .btn--ghost:hover { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.04); transform: translateY(-1px); }
-    .btn--sm { padding: 9px 14px; font-size: .88rem; }
-    .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .btn--ghost { background: rgba(255,255,255,.03); color: var(--text); border-color: var(--border); }
+    .btn--ghost:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.06); }
+    .btn--sm { padding: 8px 13px; font-size: .86rem; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 
     .section { margin-top: 34px; }
     .section__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .section__title { margin: 0; font-size: 1.25rem; letter-spacing: -.01em; }
-    .section__hint { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
-    .card { background: linear-gradient(180deg, var(--card), var(--card-2)); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .section__title { margin: 0; font-size: 1.22rem; letter-spacing: -.01em; }
+    .section__hint { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
+    .card {
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow);
+    }
     .grid { display: grid; gap: 18px; }
     .grid--2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    @media (max-width: 640px) { .grid--2 { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { .grid--2 { grid-template-columns: 1fr; } }
 
+    /* Live */
     .live { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; }
     @media (max-width: 700px) { .live { grid-template-columns: 1fr; } }
-    .live__state { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: .82rem; letter-spacing: .03em; text-transform: uppercase; }
+    .live__state {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px;
+      border-radius: 999px; font-weight: 800; font-size: .78rem; text-transform: uppercase;
+    }
     .live__state--online { background: rgba(53,208,127,.14); color: var(--ok); border: 1px solid rgba(53,208,127,.4); }
     .live__state--offline { background: rgba(168,176,194,.12); color: var(--muted); border: 1px solid var(--border); }
     .live__dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-    .live__state--online .live__dot { animation: pulse 1.2s infinite; }
-    .live__title { margin: 8px 0 4px; font-size: 1.15rem; }
-    .live__desc { margin: 0; color: var(--muted); font-size: .92rem; }
+    .live__state--online .live__dot { animation: pulse 1.1s infinite; }
 
-    .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-    .filters__label { color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; margin-right: 4px; }
-    .chip { appearance: none; border: 1px solid var(--border); background: rgba(255,255,255,.03); color: var(--muted); padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 650; font-size: .86rem; transition: all .15s ease; }
-    .chip:hover { color: var(--text); border-color: rgba(255,255,255,.2); }
-    .chip[aria-pressed="true"] { background: rgba(255,0,51,.14); border-color: rgba(255,0,51,.55); color: #fff; }
+    /* Catalog */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .chip {
+      border: 1px solid var(--border); background: rgba(255,255,255,.03); color: var(--muted);
+      padding: 7px 13px; border-radius: 999px; cursor: pointer; font-weight: 650; font-size: .84rem;
+    }
+    .chip[aria-pressed="true"] { background: rgba(255,0,51,.15); border-color: rgba(255,0,51,.55); color: #fff; }
     .catalog { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0,1fr)); }
     @media (max-width: 980px) { .catalog { grid-template-columns: repeat(2, minmax(0,1fr)); } }
     @media (max-width: 640px) { .catalog { grid-template-columns: 1fr; } }
-    .video-card { display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: 14px; transition: transform .15s ease, border-color .15s ease; }
-    .video-card:hover { transform: translateY(-2px); border-color: rgba(255,0,51,.4); }
+    .video-card {
+      display: flex; flex-direction: column; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      transition: .15s;
+    }
+    .video-card:hover { transform: translateY(-2px); border-color: rgba(255,0,51,.45); }
     .video-card__thumb { position: relative; aspect-ratio: 16/9; background: #05070b; overflow: hidden; }
     .video-card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .video-card__badge { position: absolute; top: 10px; left: 10px; background: rgba(11,14,20,.85); color: #fff; font-size: .74rem; font-weight: 700; padding: 4px 8px; border-radius: 8px; letter-spacing: .03em; }
+    .video-card__badge {
+      position: absolute; top: 9px; left: 9px; background: rgba(11,14,20,.88);
+      color: #fff; font-size: .72rem; font-weight: 750; padding: 3px 8px; border-radius: 7px;
+    }
     .video-card__badge--live { background: var(--accent); }
-    .video-card__badge--live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #fff; margin-right: 6px; animation: pulse 1.2s infinite; vertical-align: middle; }
-    .video-card__body { padding: 12px 14px 14px; display: grid; gap: 6px; }
-    .video-card__title { margin: 0; font-size: .95rem; font-weight: 700; line-height: 1.3; }
-    .video-card__meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .8rem; }
+    .video-card__body { padding: 12px 13px; display: grid; gap: 5px; }
+    .video-card__title { margin: 0; font-size: .93rem; font-weight: 700; line-height: 1.3; }
+    .video-card__meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .78rem; }
     .video-card__channel { color: var(--accent); font-weight: 700; }
-    .load-more { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 18px; }
-    .live-247-badge { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--ok); font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(53,208,127,.12); border: 1px solid rgba(53,208,127,.35); }
-    .live-247-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: pulse 1.2s infinite; }
 
-    .social-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0,1fr)); }
-    @media (max-width: 780px) { .social-grid { grid-template-columns: 1fr; } }
-    .social-card { display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .social-card__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .social-card__platform { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .92rem; }
-    .social-card__platform .dot { width: 10px; height: 10px; border-radius: 50%; }
-    .social-card__platform--ig .dot { background: linear-gradient(45deg,#f09433,#dc2743,#bc1888); }
-    .social-card__platform--tt .dot { background: #25f4ee; box-shadow: -3px 0 0 #fe2c55; }
-    .social-card__time { color: var(--muted); font-size: .78rem; }
-    .social-card__text { margin: 0; font-size: .93rem; }
-    .social-card__link { color: var(--accent); font-weight: 700; font-size: .86rem; text-decoration: none; }
-    .social-card__link:hover { text-decoration: underline; }
+    /* E-SHOP */
+    .shop-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .shop-grid { display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(0,1fr)); }
+    @media (max-width: 1020px) { .shop-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 560px) { .shop-grid { grid-template-columns: 1fr; } }
+    .product {
+      position: relative; display: flex; flex-direction: column;
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      transition: .18s;
+    }
+    .product:hover { transform: translateY(-3px); border-color: rgba(255,0,51,.5); box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+    .product--soldout { opacity: .68; }
+    .product__img {
+      position: relative; aspect-ratio: 4/3; background: #070a10;
+      display: grid; place-items: center; color: var(--muted); font-size: .82rem; overflow: hidden;
+    }
+    .product__img img { width: 100%; height: 100%; object-fit: cover; }
+    .product__badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; }
+    .badge { padding: 3px 8px; border-radius: 7px; font-size: .7rem; font-weight: 800; text-transform: uppercase; }
+    .badge--sale { background: var(--accent); color: #fff; }
+    .badge--out { background: #2a3042; color: #fff; }
+    .product__body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .product__name { margin: 0; font-size: .98rem; font-weight: 800; }
+    .product__desc { margin: 0; color: var(--muted); font-size: .82rem; }
+    .product__prices { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
+    .product__prices strong { font-size: 1.12rem; color: #fff; }
+    .product__prices s { color: var(--muted); font-size: .84rem; }
+    .product__variants { display: flex; flex-wrap: wrap; gap: 6px; }
+    .v-btn {
+      border: 1px solid var(--border); background: rgba(255,255,255,.03); color: var(--muted);
+      padding: 5px 9px; border-radius: 8px; cursor: pointer; font-size: .8rem; font-weight: 700;
+    }
+    .v-btn[aria-pressed="true"] { border-color: var(--accent); background: rgba(255,0,51,.16); color: #fff; }
+    .v-btn:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
 
-    .grid--4 { display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(0,1fr)); }
-    @media (max-width: 980px) { .grid--4 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-    @media (max-width: 640px) { .grid--4 { grid-template-columns: 1fr; } }
-    .product { display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .product__img { aspect-ratio: 4/3; background: #05070b; display: grid; place-items: center; color: var(--muted); font-size: .82rem; }
-    .product__body { padding: 14px; display: grid; gap: 8px; }
-    .product__name { margin: 0; font-size: .96rem; font-weight: 700; }
-    .product__price { display: flex; align-items: baseline; gap: 8px; }
-    .product__price strong { font-size: 1.05rem; }
-    .product__price s { color: var(--muted); font-size: .84rem; }
-    .product__tag { display: inline-block; padding: 4px 8px; border-radius: 8px; font-size: .74rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
-    .product__tag--sale { background: rgba(255,0,51,.16); color: #ff8ca1; }
-    .product__tag--soldout { background: rgba(168,176,194,.16); color: var(--muted); }
-    .product--soldout { opacity: .7; }
-    .product__btn { width: 100%; margin-top: 4px; }
+    /* Cart button + drawer */
+    .cart-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      border: 0; border-radius: 999px; padding: 13px 18px; cursor: pointer;
+      background: var(--accent); color: #fff; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 9px;
+      box-shadow: 0 14px 34px rgba(255,0,51,.45);
+      transition: .15s;
+    }
+    .cart-fab:hover { transform: translateY(-2px) scale(1.02); }
+    .cart-fab__count {
+      background: #fff; color: var(--accent); border-radius: 999px;
+      padding: 1px 8px; font-size: .78rem; font-weight: 900;
+    }
+    .cart-fab__total { font-size: .82rem; opacity: .92; font-weight: 600; }
 
-    .poll { display: grid; gap: 10px; margin-top: 12px; }
-    .poll__option { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,.02); cursor: pointer; text-align: left; color: var(--text); overflow: hidden; transition: border-color .15s ease; }
-    .poll__option:hover { border-color: rgba(255,0,51,.45); }
-    .poll__option[aria-pressed="true"] { border-color: rgba(255,0,51,.75); background: rgba(255,0,51,.08); }
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.62); z-index: 70;
+      opacity: 0; pointer-events: none; transition: .2s;
+    }
+    .overlay.is-open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%);
+      background: var(--card); border-left: 1px solid var(--border); z-index: 75;
+      transform: translateX(100%); transition: transform .25s ease;
+      display: flex; flex-direction: column; box-shadow: var(--shadow);
+    }
+    .drawer.is-open { transform: translateX(0); }
+    .drawer__head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px; border-bottom: 1px solid var(--border);
+    }
+    .drawer__title { margin: 0; font-size: 1.08rem; }
+    .icon-btn { background: transparent; border: 0; color: var(--muted); font-size: 1.3rem; cursor: pointer; }
+    .drawer__body { flex: 1; overflow-y: auto; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+    .drawer__foot { padding: 16px; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+    .cart-line {
+      display: grid; grid-template-columns: 1fr auto; gap: 10px;
+      padding: 11px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,.02);
+    }
+    .cart-line__name { font-weight: 750; font-size: .9rem; }
+    .cart-line__meta { color: var(--muted); font-size: .78rem; }
+    .cart-line__qty { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+    .q-btn {
+      width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border);
+      background: rgba(255,255,255,.04); color: #fff; cursor: pointer; font-weight: 800;
+    }
+    .cart-line__price { font-weight: 800; text-align: right; white-space: nowrap; }
+    .cart-line__remove { background: none; border: 0; color: var(--muted); font-size: .76rem; text-decoration: underline; cursor: pointer; margin-top: 4px; }
+    .sum-row { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); }
+    .sum-row strong { color: #fff; }
+    .sum-row--total { font-size: 1.06rem; color: #fff; font-weight: 800; padding-top: 6px; border-top: 1px solid var(--border); }
+
+    /* Checkout modal */
+    .modal {
+      position: fixed; inset: 0; z-index: 90; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.is-open { display: flex; }
+    .modal__card {
+      width: min(620px, 100%); max-height: 92vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .modal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .form { display: grid; gap: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+    .field { display: grid; gap: 5px; }
+    .field label { font-size: .82rem; color: var(--muted); }
+    .input, select, textarea {
+      width: 100%; background: #0c1018; color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; outline: none;
+    }
+    .input:focus, select:focus, textarea:focus {
+      border-color: rgba(255,0,51,.65); box-shadow: 0 0 0 3px rgba(255,0,51,.14);
+    }
+    .hp { position: absolute; left: -9999px; opacity: 0; height: 1px; width: 1px; }
+    .order-box {
+      background: rgba(53,208,127,.08); border: 1px solid rgba(53,208,127,.35);
+      border-radius: 14px; padding: 16px; margin-top: 10px;
+    }
+    .order-box h4 { margin: 0 0 8px; color: var(--ok); }
+    .order-code { font-family: ui-monospace, monospace; font-weight: 800; font-size: 1.05rem; }
+
+    /* Social, polls, collab */
+    .social-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    @media (max-width: 700px) { .social-grid { grid-template-columns: 1fr; } }
+    .social-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px; display: grid; gap: 8px; }
+    .poll { display: grid; gap: 8px; margin-top: 10px; }
+    .poll__option {
+      position: relative; overflow: hidden; display: flex; justify-content: space-between;
+      padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
+      background: rgba(255,255,255,.02); color: var(--text); cursor: pointer; text-align: left;
+    }
     .poll__option:disabled { cursor: default; }
-    .poll__fill { position: absolute; inset: 0; width: 0%; background: rgba(255,0,51,.14); transition: width .35s ease; z-index: 0; }
-    .poll__label { position: relative; z-index: 1; font-size: .92rem; }
-    .poll__pct { position: relative; z-index: 1; color: var(--muted); font-size: .82rem; font-weight: 700; }
-    .poll__meta { color: var(--muted); font-size: .8rem; margin-top: 4px; }
-    .poll__badge { display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-    .poll__badge--active { background: rgba(53,208,127,.14); color: var(--ok); }
-    .poll__badge--ended { background: rgba(168,176,194,.14); color: var(--muted); }
-
-    .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
-    .email-box { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #0c1018; border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; word-break: break-all; }
-    .platforms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .platform-tag { padding: 6px 12px; border-radius: 999px; font-size: .82rem; font-weight: 700; background: rgba(255,0,51,.12); color: #ff8ca1; border: 1px solid rgba(255,0,51,.3); }
-    .bio-text { color: var(--muted); font-size: .93rem; margin: 8px 0 0; }
-    .bio-facts { display: grid; gap: 8px; margin-top: 14px; }
-    .bio-fact { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.02); border: 1px solid var(--border); font-size: .9rem; }
-    .bio-fact span:first-child { color: var(--muted); }
-    .bio-fact span:last-child { font-weight: 700; }
-
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 12px 18px; border-radius: 999px; box-shadow: var(--shadow); font-size: .88rem; opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 100; }
-    .toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .poll__fill { position: absolute; inset: 0; background: rgba(255,0,51,.16); z-index: 0; transition: width .3s; }
+    .poll__option span { position: relative; z-index: 1; }
+    .email-box {
+      display: inline-flex; padding: 9px 13px; border-radius: 11px; background: #0c1018;
+      border: 1px solid var(--border); font-family: ui-monospace, monospace; font-size: .88rem;
+    }
+    .bio-text { color: var(--muted); font-size: .92rem; }
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translate(-50%, 14px);
+      background: #1b2131; border: 1px solid var(--border); color: #fff;
+      padding: 11px 18px; border-radius: 999px; font-size: .86rem; font-weight: 650;
+      opacity: 0; pointer-events: none; transition: .22s; z-index: 110;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
     @media (max-width: 620px) {
       .wrap { width: min(100% - 20px, 1180px); }
-      .card { padding: 16px; border-radius: 16px; }
       .hero .btn { width: 100%; }
       .ticker__label { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; scroll-behavior: auto !important; }
-      .ticker__move, .live-247-badge::before, .video-card__badge--live::before { animation: none; }
+      .cart-fab { right: 12px; bottom: 12px; }
     }
   </style>
 </head>
 <body>
-  <div class="ticker" aria-label="Právě se děje">
+  <div class="ticker">
     <div class="wrap ticker__inner">
-      <span class="ticker__label"><span class="ticker__dot" aria-hidden="true"></span> Právě se děje</span>
+      <span class="ticker__label"><span class="ticker__dot"></span> Právě se děje</span>
       <div class="ticker__track"><div class="ticker__move" id="ticker-move"></div></div>
     </div>
   </div>
 
   <main class="wrap">
-    <div class="followers" id="followers-row" aria-label="Sledující na sítích"></div>
+    <div class="followers" id="followers-row"></div>
 
     <header class="hero">
       <div class="hero__brand">
-        <div class="hero__logo" aria-hidden="true">S</div>
+        <div class="hero__logo">S</div>
         <div>
-          <h1 class="hero__title">JsemSlejdr – komunitní hub</h1>
-          <p class="hero__subtitle">Roblox RP, herní videa, živé streamy a komunitní ankety na jednom místě.</p>
+          <h1 class="hero__title">JsemSlejdr – komunitní hub & e-shop</h1>
+          <p class="hero__subtitle">Roblox RP, herní videa, živé streamy a oficiální merch SLEJDR.</p>
         </div>
       </div>
       <a class="btn btn--accent" href="https://www.youtube.com/@JsemSlejdr?sub_confirmation=1" target="_blank" rel="noopener">Odebírat kanál</a>
     </header>
 
-    <section class="section" aria-labelledby="live-title">
+    <section class="section">
       <div class="card live">
         <div>
           <span class="live__state" id="live-state"></span>
-          <h2 class="live__title" id="live-title">Live stream</h2>
-          <p class="live__desc" id="live-desc"></p>
+          <h2 class="section__title" style="margin-top:8px;" id="live-title">Live stream</h2>
+          <p class="section__hint" id="live-desc"></p>
         </div>
-        <a class="btn btn--accent" id="live-btn" href="#" target="_blank" rel="noopener">Otevřít stream</a>
+        <a class="btn btn--accent" id="live-btn" href="#" target="_blank" rel="noopener">Přejít na kanál</a>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="catalog-title">
+    <!-- KATALOG VIDEA -->
+    <section class="section">
       <div class="section__head">
         <div>
-          <h2 class="section__title" id="catalog-title">Katalog obsahu <span class="live-247-badge">24/7 živě</span></h2>
-          <p class="section__hint">Filtruj podle typu a kanálu. Katalog se doplňuje průběžně 24/7 – stačí klikat „Načíst další“.</p>
+          <h2 class="section__title">Katalog videí <span style="color:var(--ok);font-size:.78rem;">● 24/7</span></h2>
+          <p class="section__hint">Automaticky načítáno přímo z YouTube kanálu @JsemSlejdr.</p>
         </div>
       </div>
-
       <div class="filters" id="catalog-filters">
-        <span class="filters__label">Typ</span>
-        <button class="chip" type="button" data-filter-type="all" aria-pressed="true">Vše</button>
-        <button class="chip" type="button" data-filter-type="video" aria-pressed="false">Videa</button>
-        <button class="chip" type="button" data-filter-type="short" aria-pressed="false">Shorts</button>
-        <button class="chip" type="button" data-filter-type="live" aria-pressed="false">Živě</button>
-        <span class="filters__label" style="margin-left:12px;">Kanál</span>
-        <button class="chip" type="button" data-filter-channel="all" aria-pressed="true">Všechny</button>
+        <button class="chip" data-ftype="all" aria-pressed="true">Vše</button>
+        <button class="chip" data-ftype="video" aria-pressed="false">Videa</button>
+        <button class="chip" data-ftype="live" aria-pressed="false">Živě</button>
+        <button class="chip" data-ftype="short" aria-pressed="false">Shorts</button>
       </div>
-
-      <div class="catalog" id="catalog-grid" aria-live="polite"></div>
-      <div class="load-more">
-        <button class="btn btn--ghost" type="button" id="catalog-more">Načíst další</button>
-        <span class="live-247-badge">Automaticky se doplňuje</span>
+      <div class="catalog" id="catalog-grid"></div>
+      <div style="text-align:center;margin-top:16px;">
+        <button class="btn btn--ghost btn--sm" id="catalog-more">Načíst další</button>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="social-title">
-      <div class="section__head"><div><h2 class="section__title" id="social-title">Social feed</h2><p class="section__hint">Poslední příspěvky z Instagramu a TikToku.</p></div></div>
+    <!-- E-SHOP -->
+    <section class="section" id="shop">
+      <div class="shop-topbar">
+        <div>
+          <h2 class="section__title">Oficiální merch SLEJDR 🛒</h2>
+          <p class="section__hint">Poctivý merch bez předražení. Platba převodem, QR platbou nebo při převzetí.</p>
+        </div>
+        <button class="btn btn--ghost btn--sm" id="open-cart-top">Košík (<span id="cart-count-top">0</span>)</button>
+      </div>
+
+      <div class="shop-grid" id="shop-grid"></div>
+    </section>
+
+    <!-- SOCIAL -->
+    <section class="section">
+      <div class="section__head">
+        <div><h2 class="section__title">Social feed</h2><p class="section__hint">Instagram a TikTok.</p></div>
+      </div>
       <div class="social-grid" id="social-grid"></div>
     </section>
 
-    <section class="section" aria-labelledby="merch-title">
-      <div class="section__head"><div><h2 class="section__title" id="merch-title">Merch a doporučené produkty</h2><p class="section__hint">Výběr věcí, které sám používám nebo doporučuji.</p></div></div>
-      <div class="grid--4" id="merch-grid"></div>
-    </section>
-
-    <section class="section" aria-labelledby="polls-title">
-      <div class="section__head"><div><h2 class="section__title" id="polls-title">Komunitní ankety</h2><p class="section__hint">Aktivní anketa a archiv ukončených.</p></div></div>
+    <!-- ANKETY -->
+    <section class="section">
+      <div class="section__head">
+        <div><h2 class="section__title">Komunitní ankety</h2><p class="section__hint">Zahlasuj, co chceš vidět dál.</p></div>
+      </div>
       <div class="grid grid--2" id="polls-grid"></div>
     </section>
 
-    <section class="section" aria-labelledby="collab-title">
+    <!-- SPOLUPRÁCE + BIO -->
+    <section class="section">
       <div class="grid grid--2">
         <div class="card">
-          <h2 class="section__title" id="collab-title">Spolupráce</h2>
-          <p class="section__hint">Nabízím spolupráci na platformách:</p>
-          <div class="platforms" id="collab-platforms"></div>
-          <p class="section__hint" style="margin-top:14px;">Přímý e-mail pro spolupráce:</p>
-          <div class="contact-row">
+          <h2 class="section__title">Spolupráce</h2>
+          <p class="section__hint">YouTube, Instagram, TikTok, herní kampaně.</p>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
             <span class="email-box" id="collab-email"></span>
-            <button class="btn btn--ghost btn--sm" type="button" id="copy-email">Zkopírovat</button>
+            <button class="btn btn--ghost btn--sm" id="copy-email">Zkopírovat</button>
           </div>
         </div>
         <div class="card">
           <h2 class="section__title">Kdo jsem</h2>
           <p class="bio-text" id="bio-text"></p>
-          <div class="bio-facts" id="bio-facts"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Košík FAB -->
+  <button class="cart-fab" id="cart-fab" type="button">
+    🛒 Košík <span class="cart-fab__count" id="cart-count-fab">0</span>
+    <span class="cart-fab__total" id="cart-total-fab"></span>
+  </button>
+
+  <!-- Košík drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Košík">
+    <div class="drawer__head">
+      <h3 class="drawer__title">Tvůj košík</h3>
+      <button class="icon-btn" id="close-cart" aria-label="Zavřít">✕</button>
+    </div>
+    <div class="drawer__body" id="cart-items"></div>
+    <div class="drawer__foot" id="cart-foot"></div>
+  </aside>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="checkout-modal">
+    <div class="modal__card">
+      <div class="modal__head">
+        <h3 class="drawer__title">Dokončení objednávky</h3>
+        <button class="icon-btn" id="close-checkout">✕</button>
+      </div>
+      <div id="checkout-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
     /* ======================================================================
-       KONFIGURACE – vše upravitelné na jednom místě
+       KONFIGURACE – tady si uprav vše
        ====================================================================== */
     const HUB_CONFIG = {
       apiBase: "/api",
+
       creator: {
         name: "JsemSlejdr",
-        bio: "Ahoj! Jsem Slejdr a na YouTube tvořím herní obsah, Roblox RP a živé streamy. Cílem je bavit komunitu a přinášet obsah, který lidi baví sledovat. Na kanálu najdeš videa z RP serverů, herní výzvy a zákulisí tvorby.",
-        started: { main: "11. 4. 2026", gaming: "23. 8. 2025" }
+        bio: "Ahoj! Jsem Slejdr, je mi 16 a na YouTube tvořím Roblox RP, herní videa a živé streamy. Kanál rozjíždím od roku 2026 a cílem je hlavně dobrá zábava a super komunita.",
+        mainStarted: "11. 4. 2026"
       },
+
       channels: [
         {
           id: "main",
           name: "Hlavní kanál",
-          handle: "@JsemSlejdr",
           url: "https://www.youtube.com/@JsemSlejdr",
           channelId: "UCH9niwaXQ_4DknNyLw2o6nA",
-          platform: "YouTube",
-          followers: 64,
-          followersLabel: "subs",
           active: true
-        },
-        {
-          id: "gaming",
-          name: "Herní kanál",
-          handle: "@SlejdrHerni",
-          url: "https://www.youtube.com/@SlejdrHerni",
-          channelId: "",
-          platform: "YouTube",
-          followers: 3,
-          followersLabel: "subs",
-          active: false
         }
       ],
+
       socials: [
-        { id: "youtube-main", name: "YouTube hlavní", url: "https://www.youtube.com/@JsemSlejdr", followers: 64, followersLabel: "subs", icon: "▶", channelId: "main" },
-        { id: "instagram", name: "Instagram", url: "https://www.instagram.com/jsemslejdr/", followers: 0, followersLabel: "flw", icon: "◎" }
+        { name: "YouTube", url: "https://www.youtube.com/@JsemSlejdr", followers: 64, unit: "subs" },
+        { name: "Instagram", url: "https://www.instagram.com/jsemslejdr/", followers: 0, unit: "flw" }
       ],
-      ticker: {
-        items: [
-          { time: "včera", text: "nové video z Roblox RP" },
-          { time: "před 3 dny", text: "nový Short z hraní" },
-          { time: "tento týden", text: "anketa o tématu dalšího videa" },
-          { time: "dnes", text: "nový merch na e-shopu" }
-        ]
-      },
+
+      ticker: [
+        { time: "24/7", text: "katalog videí se načítá živě z YouTube" },
+        { time: "novinka", text: "oficiální merch SLEJDR je v prodeji" },
+        { time: "anketa", text: "hlasuj o dalším tématu videa" }
+      ],
+
       live: {
-        status: "offline",
-        title: "Live stream",
-        onlineText: "Právě vysílám! Přidej se k streamu.",
-        offlineText: "Zrovna nevysílám. Sleduj kanál, ať ti neuteče další stream.",
+        status: "offline", // přepni na "online", když vysíláš
+        onlineText: "Právě vysílám! Přidej se ke streamu.",
+        offlineText: "Zrovna nevysílám. Mrkni na videa nebo na merch níže.",
         streamUrl: "https://www.youtube.com/@JsemSlejdr/streams",
         channelUrl: "https://www.youtube.com/@JsemSlejdr"
       },
-      catalog: {
-        pageSize: 6,
-        loopForever: true,
-        autoLoadDelay: 150,
-        // Záložní data – použijí se, pokud /api/youtube selže
-        items: [
-          { id: "v1", type: "video", channel: "main", title: "Jak poskládat PC do 20 000 Kč", meta: "před 2 dny", videoId: "dQw4w9WgXcQ" },
-          { id: "v2", type: "video", channel: "main", title: "Proč se PC restartuje při hraní", meta: "před 5 dny", videoId: "dQw4w9WgXcQ" },
-          { id: "s1", type: "short", channel: "main", title: "Rychlý tip: RAM ve správných slotech", meta: "před 1 dnem", videoId: "dQw4w9WgXcQ" }
-        ]
-      },
+
       socialFeed: [
-        { platform: "instagram", time: "před 2 dny", text: "Nový RP server je na světě. Co říkáte na tuhle mapu?", url: "https://www.instagram.com/jsemslejdr/" },
-        { platform: "tiktok", time: "před 4 dny", text: "Rychlý sestřih z hraní Roblox RP.", url: "https://www.tiktok.com/@jsemslejdr" },
-        { platform: "instagram", time: "před týdnem", text: "Za kulisami natáčení dalšího videa.", url: "https://www.instagram.com/jsemslejdr/" },
-        { platform: "tiktok", time: "před 2 týdny", text: "Nejlepší momenty ze streamu.", url: "https://www.tiktok.com/@jsemslejdr" }
+        { platform: "instagram", time: "nedávno", text: "Nový RP server a zákulisí natáčení.", url: "https://www.instagram.com/jsemslejdr/" },
+        { platform: "tiktok", time: "nedávno", text: "Nejlepší momenty z Roblox RP.", url: "https://www.tiktok.com/@jsemslejdr" }
       ],
-      merch: [
-        { id: "m1", name: "SLEJDR tričko", price: "499 Kč", originalPrice: "649 Kč", soldOut: false, tag: "sale", url: "#", image: "" },
-        { id: "m2", name: "SLEJDR samolepky", price: "99 Kč", originalPrice: "", soldOut: false, tag: "", url: "#", image: "" },
-        { id: "m3", name: "SLEJDR mikina", price: "899 Kč", originalPrice: "1 099 Kč", soldOut: true, tag: "soldout", url: "#", image: "" },
-        { id: "m4", name: "Doporučený set na čištění PC", price: "349 Kč", originalPrice: "", soldOut: false, tag: "", url: "#", image: "" }
-      ],
+
       polls: {
-        storageKey: "jsemslejdr_poll_v1",
+        storageKey: "slejdr_poll_v2",
         active: {
-          id: "poll-active-1",
-          question: "Jaké téma chceš vidět jako další?",
+          id: "poll-1",
+          question: "Co chceš vidět v dalším videu?",
           options: [
-            { id: "o1", text: "PC do 15 000 Kč", votes: 12 },
-            { id: "o2", text: "Řešení restartů při hraní", votes: 9 },
-            { id: "o3", text: "Výběr zdroje bez přeplácení", votes: 7 }
+            { id: "o1", text: "Nový RP příběh", votes: 14 },
+            { id: "o2", text: "Stavba mapy / polepy aut", votes: 9 },
+            { id: "o3", text: "Hraní s diváky", votes: 11 }
           ]
+        }
+      },
+
+      collab: {
+        email: "slejdrmanagment@gmail.com"
+      },
+
+      /* ================================================================
+         E-SHOP NASTAVENÍ
+         ================================================================ */
+      shop: {
+        orderEndpoint: "/api/order",
+        // Volitelné: sem vlož Discord webhook URL a objednávky ti přijdou rovnou na Discord!
+        discordWebhookUrl: "",
+
+        // Platební údaje pro převod / QR platbu (uprav na svůj účet!)
+        bank: {
+          account: "3560213059/3030", // <-- SEM napiš své číslo účtu
+          iban: "CZ73 3030 0000 0035 6021 3059",
+          recipient: "JsemSlejdr"
         },
-        archived: [
+
+        shipping: [
+          { id: "osobni", name: "Osobní odběr / předání (0 Kč)", price: 0 },
+          { id: "zasilkovna", name: "Zásilkovna – výdejní místo (79 Kč)", price: 79 },
+          { id: "ppl", name: "PPL na adresu (109 Kč)", price: 109 }
+        ],
+
+        payments: [
+          { id: "prevod", name: "Platba převodem na účet / QR platba" },
+          { id: "dobirka", name: "Dobírka (+39 Kč)" },
+          { id: "hotove", name: "Hotově při osobním předání" }
+        ],
+
+        // Produkty – tady si přidávej/upravuj merch
+        products: [
           {
-            id: "poll-arch-1",
-            question: "Jaký obsah chceš na kanálu víc?",
-            options: [
-              { id: "a1", text: "Návody krok za krokem", votes: 34 },
-              { id: "a2", text: "Testy komponent", votes: 21 },
-              { id: "a3", text: "Herní sestavy", votes: 15 }
+            id: "tricko-slejdr",
+            sku: "tricko",
+            name: "SLEJDR tričko",
+            desc: "Pohodlné bavlněné tričko s logem SLEJDR.",
+            price: 499,
+            oldPrice: 649,
+            image: "", // můžeš vložit URL obrázku
+            soldOut: false,
+            variants: [
+              { id: "S", label: "S", price: 499, stock: 5 },
+              { id: "M", label: "M", price: 499, stock: 8 },
+              { id: "L", label: "L", price: 499, stock: 6 },
+              { id: "XL", label: "XL", price: 499, stock: 0 }
+            ]
+          },
+          {
+            id: "mikina-slejdr",
+            sku: "mikina",
+            name: "SLEJDR mikina",
+            desc: "Teplá mikina s kapucí na chladné streamovací večery.",
+            price: 899,
+            oldPrice: 1099,
+            image: "",
+            soldOut: false,
+            variants: [
+              { id: "S", label: "S", price: 899, stock: 3 },
+              { id: "M", label: "M", price: 899, stock: 4 },
+              { id: "L", label: "L", price: 899, stock: 2 }
+            ]
+          },
+          {
+            id: "samolepky",
+            sku: "samolepky",
+            name: "SLEJDR sada samolepek",
+            desc: "5ks nálepek na notebook, skříň PC nebo sluchátka.",
+            price: 99,
+            oldPrice: 0,
+            image: "",
+            soldOut: false,
+            variants: [
+              { id: "one", label: "Sada", price: 99, stock: 20 }
+            ]
+          },
+          {
+            id: "hrnek",
+            sku: "hrnek",
+            name: "SLEJDR hrnek",
+            desc: "Keramický hrnek 330 ml pro pořádnou dávku energetiáku.",
+            price: 299,
+            oldPrice: 0,
+            image: "",
+            soldOut: true,
+            variants: [
+              { id: "one", label: "330 ml", price: 299, stock: 0 }
             ]
           }
         ]
-      },
-      collab: {
-        email: "slejdrmanagment@gmail.com",
-        platforms: ["YouTube – recenze a zmínky", "Instagram – stories a příspěvky", "TikTok – krátká videa", "Brand spolupráce a affiliate"]
       }
     };
 
-    const $ = (sel, root = document) => root.querySelector(sel);
-    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-    const safeText = (el, text) => { el.textContent = text; };
-    const formatNumber = (n) => new Intl.NumberFormat("cs-CZ").format(n);
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    const safeText = (el, t) => { el.textContent = t; };
+    const formatKc = (n) => new Intl.NumberFormat("cs-CZ").format(n) + " Kč";
 
-    function showToast(message) {
-      const toast = $("#toast");
-      toast.textContent = message;
-      toast.classList.add("is-visible");
+    function showToast(msg) {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("is-visible");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+      showToast._t = setTimeout(() => t.classList.remove("is-visible"), 2400);
     }
 
-    function formatRelativeTime(iso) {
+    function relTime(iso) {
       const d = new Date(iso);
-      if (isNaN(d.getTime())) return "";
-      const diff = Date.now() - d.getTime();
-      const minutes = Math.floor(diff / 60000);
-      if (minutes < 1) return "právě teď";
-      if (minutes < 60) return `před ${minutes} min`;
-      const hours = Math.floor(minutes / 60);
-      if (hours < 24) return `před ${hours} h`;
-      const days = Math.floor(hours / 24);
+      if (isNaN(d)) return "";
+      const m = Math.floor((Date.now() - d.getTime()) / 60000);
+      if (m < 1) return "právě teď";
+      if (m < 60) return `před ${m} min`;
+      const h = Math.floor(m / 60);
+      if (h < 24) return `před ${h} h`;
+      const days = Math.floor(h / 24);
       if (days < 7) return `před ${days} dny`;
-      const weeks = Math.floor(days / 7);
-      return `před ${weeks} týdny`;
+      return `před ${Math.floor(days / 7)} týdny`;
     }
 
-    /* ======================================================================
-       1) Ticker + followers
-       ====================================================================== */
+    /* ---------- Ticker + followers + live ---------- */
     function renderTicker(items) {
       const track = $("#ticker-move");
       track.innerHTML = "";
-      const all = items.concat(items);
-      all.forEach((item) => {
-        const span = document.createElement("span");
-        span.className = "ticker__item";
-        const strong = document.createElement("strong");
-        safeText(strong, item.time);
-        span.appendChild(strong);
-        span.appendChild(document.createTextNode(" · " + item.text));
-        track.appendChild(span);
+      items.concat(items).forEach((it) => {
+        const sp = document.createElement("span");
+        sp.className = "ticker__item";
+        const b = document.createElement("strong");
+        safeText(b, it.time);
+        sp.appendChild(b);
+        sp.appendChild(document.createTextNode(" · " + it.text));
+        track.appendChild(sp);
         const sep = document.createElement("span");
         sep.className = "ticker__sep";
         safeText(sep, "•");
@@ -501,425 +667,735 @@
         const a = document.createElement("a");
         a.className = "follower-pill";
         a.href = s.url; a.target = "_blank"; a.rel = "noopener";
-        const icon = document.createElement("span"); icon.className = "follower-pill__icon"; safeText(icon, s.icon || "●");
-        const name = document.createElement("span"); safeText(name, s.name);
-        const num = document.createElement("span"); num.className = "follower-pill__num"; safeText(num, formatNumber(s.followers) + " " + s.followersLabel);
-        a.appendChild(icon); a.appendChild(name); a.appendChild(num);
-        row.appendChild(a);
+        const n = document.createElement("span");
+        n.className = "follower-pill__num";
+        safeText(n, s.followers + " " + s.unit);
+        const nm = document.createElement("span");
+        safeText(nm, s.name);
+        a.appendChild(nm); a.appendChild(n); row.appendChild(a);
       });
     }
 
-    /* ======================================================================
-       2) Katalog 24/7 – načítání z /api/youtube
-       ====================================================================== */
-    const catalogState = { type: "all", channel: "all", visible: HUB_CONFIG.catalog.pageSize, autoTimer: null, items: [] };
-
-    function getChannelName(id) { const ch = HUB_CONFIG.channels.find((c) => c.id === id); return ch ? ch.name : id; }
-    function getChannelUrl(id) { const ch = HUB_CONFIG.channels.find((c) => c.id === id); return ch ? ch.url : "#"; }
-    function getTypeLabel(type) { return type === "video" ? "Video" : type === "short" ? "Short" : type === "live" ? "Živě" : "Obsah"; }
-
-    function filteredCatalog() {
-      return catalogState.items.filter((item) => {
-        const typeOk = catalogState.type === "all" || item.type === catalogState.type;
-        const channelOk = catalogState.channel === "all" || item.channel === catalogState.channel;
-        return typeOk && channelOk;
-      });
+    function renderLive() {
+      const l = HUB_CONFIG.live;
+      const on = l.status === "online";
+      const st = $("#live-state");
+      st.className = "live__state " + (on ? "live__state--online" : "live__state--offline");
+      st.innerHTML = '<span class="live__dot"></span>' + (on ? "Online" : "Offline");
+      safeText($("#live-desc"), on ? l.onlineText : l.offlineText);
+      const btn = $("#live-btn");
+      btn.href = on ? l.streamUrl : l.channelUrl;
+      btn.textContent = on ? "Otevřít stream" : "Přejít na kanál";
     }
 
-    function getVisibleCatalogItems() {
-      const base = filteredCatalog();
-      if (!base.length) return [];
-      if (!HUB_CONFIG.catalog.loopForever) return base.slice(0, catalogState.visible);
-      const count = catalogState.visible;
-      const out = [];
-      for (let i = 0; i < count; i++) {
-        const src = base[i % base.length];
-        out.push(Object.assign({}, src, { _loopIndex: i, _key: src.id + "-" + i }));
-      }
-      return out;
-    }
+    /* ---------- Katalog z /api/youtube ---------- */
+    const catState = { type: "all", visible: 6, items: [] };
 
     function renderCatalog() {
       const grid = $("#catalog-grid");
       grid.innerHTML = "";
-      const visibleItems = getVisibleCatalogItems();
+      const filtered = catState.items.filter((i) => catState.type === "all" || i.type === catState.type);
+      const slice = filtered.slice(0, catState.visible);
 
-      if (!visibleItems.length) {
-        const empty = document.createElement("p");
-        empty.className = "section__hint";
-        safeText(empty, "Pro tento filtr zatím není žádný obsah.");
-        grid.appendChild(empty);
+      if (!slice.length) {
+        const p = document.createElement("p");
+        p.className = "section__hint";
+        safeText(p, catState.items.length ? "V této kategorii nic není." : "Načítám videa z YouTube…");
+        grid.appendChild(p);
+        $("#catalog-more").style.display = "none";
+        return;
       }
 
-      visibleItems.forEach((item) => {
+      slice.forEach((it) => {
         const card = document.createElement("article");
         card.className = "video-card";
-        card.dataset.key = item._key || item.id;
-
-        const thumb = document.createElement("a");
-        thumb.className = "video-card__thumb";
-        thumb.href = item.url || ("https://www.youtube.com/watch?v=" + encodeURIComponent(item.videoId));
-        thumb.target = "_blank"; thumb.rel = "noopener";
-
+        const a = document.createElement("a");
+        a.className = "video-card__thumb";
+        a.href = it.url; a.target = "_blank"; a.rel = "noopener";
         const img = document.createElement("img");
-        img.loading = "lazy"; img.alt = "Náhled: " + item.title;
-        img.src = item.thumbnail || ("https://i.ytimg.com/vi/" + encodeURIComponent(item.videoId) + "/hqdefault.jpg");
-        thumb.appendChild(img);
-
+        img.src = it.thumbnail; img.alt = it.title; img.loading = "lazy";
+        a.appendChild(img);
         const badge = document.createElement("span");
-        badge.className = "video-card__badge" + (item.type === "live" ? " video-card__badge--live" : "");
-        safeText(badge, getTypeLabel(item.type));
-        thumb.appendChild(badge);
+        badge.className = "video-card__badge" + (it.type === "live" ? " video-card__badge--live" : "");
+        safeText(badge, it.type === "live" ? "Živě" : "Video");
+        a.appendChild(badge);
 
-        const body = document.createElement("div"); body.className = "video-card__body";
-        const title = document.createElement("h3"); title.className = "video-card__title"; safeText(title, item.title);
-        const meta = document.createElement("div"); meta.className = "video-card__meta";
-
-        const chLink = document.createElement("a");
-        chLink.className = "video-card__channel";
-        chLink.href = getChannelUrl(item.channel); chLink.target = "_blank"; chLink.rel = "noopener";
-        chLink.style.textDecoration = "none";
-        safeText(chLink, getChannelName(item.channel));
-
-        const time = document.createElement("span"); safeText(time, item.meta || "");
-        meta.appendChild(chLink); meta.appendChild(time);
-        body.appendChild(title); body.appendChild(meta);
-        card.appendChild(thumb); card.appendChild(body);
+        const body = document.createElement("div");
+        body.className = "video-card__body";
+        const h = document.createElement("h3");
+        h.className = "video-card__title"; safeText(h, it.title);
+        const meta = document.createElement("div");
+        meta.className = "video-card__meta";
+        const ch = document.createElement("span");
+        ch.className = "video-card__channel"; safeText(ch, "SLEJDR");
+        const tm = document.createElement("span"); safeText(tm, it.meta);
+        meta.appendChild(ch); meta.appendChild(tm);
+        body.appendChild(h); body.appendChild(meta);
+        card.appendChild(a); card.appendChild(body);
         grid.appendChild(card);
       });
 
-      const moreBtn = $("#catalog-more");
-      moreBtn.style.display = filteredCatalog().length ? "inline-flex" : "none";
-      moreBtn.textContent = HUB_CONFIG.catalog.loopForever ? "Načíst další (24/7)" : "Načíst další";
-
-      scheduleAutoLoad();
+      $("#catalog-more").style.display = filtered.length > catState.visible ? "inline-flex" : "none";
     }
 
-    function scheduleAutoLoad() {
-      if (catalogState.autoTimer) { clearTimeout(catalogState.autoTimer); catalogState.autoTimer = null; }
-      if (!HUB_CONFIG.catalog.loopForever) return;
-      if (renderCatalog._io) renderCatalog._io.disconnect();
-
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            clearTimeout(catalogState.autoTimer);
-            catalogState.autoTimer = setTimeout(() => {
-              catalogState.visible += HUB_CONFIG.catalog.pageSize;
-              renderCatalog();
-            }, HUB_CONFIG.catalog.autoLoadDelay || 150);
-          }
-        });
-      }, { rootMargin: "300px" });
-
-      const moreBtn = $("#catalog-more");
-      if (moreBtn) io.observe(moreBtn);
-      renderCatalog._io = io;
-    }
-
-    function setupCatalogControls() {
-      const filters = $("#catalog-filters");
-      const channelLabel = filters.querySelector('[data-filter-channel="all"]');
-      HUB_CONFIG.channels.filter((c) => c.active).forEach((ch) => {
-        const btn = document.createElement("button");
-        btn.className = "chip"; btn.type = "button";
-        btn.dataset.filterChannel = ch.id;
-        btn.setAttribute("aria-pressed", "false");
-        safeText(btn, ch.name);
-        channelLabel.insertAdjacentElement("afterend", btn);
-      });
-
-      filters.addEventListener("click", (e) => {
-        const btn = e.target.closest(".chip");
-        if (!btn) return;
-        if (btn.dataset.filterType) {
-          catalogState.type = btn.dataset.filterType;
-          catalogState.visible = HUB_CONFIG.catalog.pageSize;
-          $$('[data-filter-type]', filters).forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-        } else if (btn.dataset.filterChannel) {
-          catalogState.channel = btn.dataset.filterChannel;
-          catalogState.visible = HUB_CONFIG.catalog.pageSize;
-          $$('[data-filter-channel]', filters).forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-        }
-        renderCatalog();
-      });
-
-      $("#catalog-more").addEventListener("click", () => {
-        catalogState.visible += HUB_CONFIG.catalog.pageSize;
-        renderCatalog();
-      });
-    }
-
-    async function loadCatalogFromApi() {
+    async function loadCatalog() {
+      renderCatalog();
       try {
-        const activeChannels = HUB_CONFIG.channels.filter((c) => c.active && c.channelId);
-        const params = new URLSearchParams();
-        params.set("channels", activeChannels.map((c) => c.channelId).join(","));
-        const res = await fetch(HUB_CONFIG.apiBase + "/youtube?" + params.toString());
+        const ids = HUB_CONFIG.channels.filter((c) => c.active).map((c) => c.channelId).join(",");
+        const res = await fetch(`${HUB_CONFIG.apiBase}/youtube?channels=${encodeURIComponent(ids)}`);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-
         const items = [];
-        Object.entries(data.channels || {}).forEach(([channelId, payload]) => {
-          const ch = HUB_CONFIG.channels.find((c) => c.channelId === channelId);
-          const channelKey = ch ? ch.id : "main";
-          (payload.items || []).forEach((it) => {
+        Object.values(data.channels || {}).forEach((ch) => {
+          (ch.items || []).forEach((it) => {
+            const isLive = /\bLIVE\b/i.test(it.title || "");
             items.push({
               id: it.id,
-              type: it.type || "video",
-              channel: channelKey,
+              type: isLive ? "live" : (it.type || "video"),
               title: it.title,
-              meta: formatRelativeTime(it.publishedAt),
-              videoId: it.id,
               url: it.url,
-              thumbnail: it.thumbnail
+              thumbnail: it.thumbnail,
+              meta: relTime(it.publishedAt)
             });
           });
         });
-
-        if (items.length) {
-          catalogState.items = items;
-          renderCatalog();
-        } else {
-          catalogState.items = HUB_CONFIG.catalog.items;
-          renderCatalog();
-        }
-
-        // Ticker z nejnovějších videí
-        const newest = items.slice(0, 4).map((it) => ({
-          time: it.meta || "nedávno",
-          text: "nové video: " + it.title.slice(0, 60)
-        }));
-        if (newest.length) renderTicker(newest);
-      } catch (e) {
-        console.warn("Načtení /api/youtube selhalo, používám záložní data:", e);
-        catalogState.items = HUB_CONFIG.catalog.items;
+        catState.items = items;
         renderCatalog();
-        renderTicker(HUB_CONFIG.ticker.items);
+        if (items.length) {
+          renderTicker(items.slice(0, 3).map((i) => ({ time: i.meta || "novinka", text: i.title.slice(0, 55) })));
+        }
+      } catch (e) {
+        catState.items = [];
+        renderCatalog();
       }
     }
 
     /* ======================================================================
-       3) Live
+       E-SHOP LOGIKA
        ====================================================================== */
-    function renderLive() {
-      const live = HUB_CONFIG.live;
-      const isOnline = String(live.status).toLowerCase() === "online";
-      const stateEl = $("#live-state");
-      stateEl.className = "live__state " + (isOnline ? "live__state--online" : "live__state--offline");
-      stateEl.innerHTML = "";
-      const dot = document.createElement("span"); dot.className = "live__dot"; stateEl.appendChild(dot);
-      stateEl.appendChild(document.createTextNode(isOnline ? "Online" : "Offline"));
-      safeText($("#live-desc"), isOnline ? live.onlineText : live.offlineText);
-      const btn = $("#live-btn");
-      btn.href = isOnline ? live.streamUrl : live.channelUrl;
-      btn.textContent = isOnline ? "Otevřít stream" : "Přejít na kanál";
+    const CART_KEY = "slejdr_cart_v1";
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch (e) { cart = []; }
+    const selectedVariant = {};
+
+    function saveCart() {
+      try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
     }
 
-    /* ======================================================================
-       4) Social
-       ====================================================================== */
-    function renderSocialFeed() {
-      const grid = $("#social-grid"); grid.innerHTML = "";
-      HUB_CONFIG.socialFeed.forEach((post) => {
-        const card = document.createElement("article"); card.className = "social-card";
-        const head = document.createElement("div"); head.className = "social-card__head";
-        const platform = document.createElement("span");
-        platform.className = "social-card__platform social-card__platform--" + (post.platform === "instagram" ? "ig" : "tt");
-        const dot = document.createElement("span"); dot.className = "dot"; platform.appendChild(dot);
-        safeText(platform, post.platform === "instagram" ? "Instagram" : "TikTok");
-        const time = document.createElement("span"); time.className = "social-card__time"; safeText(time, post.time);
-        head.appendChild(platform); head.appendChild(time);
-        const text = document.createElement("p"); text.className = "social-card__text"; safeText(text, post.text);
-        const link = document.createElement("a"); link.className = "social-card__link";
-        link.href = post.url; link.target = "_blank"; link.rel = "noopener";
-        safeText(link, "Zobrazit příspěvek →");
-        card.appendChild(head); card.appendChild(text); card.appendChild(link);
-        grid.appendChild(card);
-      });
+    function getProduct(id) {
+      return HUB_CONFIG.shop.products.find((p) => p.id === id);
     }
 
-    /* ======================================================================
-       5) Merch
-       ====================================================================== */
-    function renderMerch() {
-      const grid = $("#merch-grid"); grid.innerHTML = "";
-      HUB_CONFIG.merch.forEach((p) => {
+    function getVariant(product, varId) {
+      return product.variants.find((v) => v.id === varId);
+    }
+
+    function cartDetailed() {
+      return cart.map((line) => {
+        const p = getProduct(line.productId);
+        if (!p) return null;
+        const v = getVariant(p, line.variantId);
+        if (!v) return null;
+        return {
+          ...line,
+          name: p.name,
+          sku: p.sku,
+          variantLabel: v.label,
+          unitPrice: v.price,
+          lineTotal: v.price * line.qty
+        };
+      }).filter(Boolean);
+    }
+
+    function cartCount() {
+      return cart.reduce((s, l) => s + l.qty, 0);
+    }
+
+    function cartSubtotal() {
+      return cartDetailed().reduce((s, l) => s + l.lineTotal, 0);
+    }
+
+    function updateCartUI() {
+      const count = cartCount();
+      $("#cart-count-fab").textContent = count;
+      $("#cart-count-top").textContent = count;
+      $("#cart-total-fab").textContent = count ? "· " + formatKc(cartSubtotal()) : "";
+      renderCartDrawer();
+    }
+
+    function addToCart(productId, variantId) {
+      const p = getProduct(productId);
+      const v = p && getVariant(p, variantId);
+      if (!p || !v || p.soldOut || v.stock <= 0) {
+        showToast("Tato varianta je vyprodaná.");
+        return;
+      }
+      const existing = cart.find((l) => l.productId === productId && l.variantId === variantId);
+      if (existing) {
+        if (existing.qty >= v.stock) {
+          showToast("Máš v košíku maximum dostupných kusů.");
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        cart.push({ productId, variantId, qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+      showToast("Přidáno do košíku 🛒");
+    }
+
+    function changeQty(productId, variantId, delta) {
+      const line = cart.find((l) => l.productId === productId && l.variantId === variantId);
+      if (!line) return;
+      const p = getProduct(productId);
+      const v = p && getVariant(p, variantId);
+      const max = v ? v.stock : 99;
+      line.qty += delta;
+      if (line.qty <= 0) {
+        cart = cart.filter((l) => !(l.productId === productId && l.variantId === variantId));
+      } else if (line.qty > max) {
+        line.qty = max;
+        showToast("Více kusů není skladem.");
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeLine(productId, variantId) {
+      cart = cart.filter((l) => !(l.productId === productId && l.variantId === variantId));
+      saveCart();
+      updateCartUI();
+    }
+
+    function renderShop() {
+      const grid = $("#shop-grid");
+      grid.innerHTML = "";
+
+      HUB_CONFIG.shop.products.forEach((p) => {
+        const availableVariant = p.variants.find((v) => !p.soldOut && v.stock > 0);
+        if (!selectedVariant[p.id] && availableVariant) selectedVariant[p.id] = availableVariant.id;
+
         const card = document.createElement("article");
         card.className = "product" + (p.soldOut ? " product--soldout" : "");
-        const imgWrap = document.createElement("div"); imgWrap.className = "product__img";
+
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "product__img";
         if (p.image) {
-          const img = document.createElement("img"); img.src = p.image; img.alt = p.name; img.loading = "lazy";
+          const img = document.createElement("img");
+          img.src = p.image; img.alt = p.name; img.loading = "lazy";
           imgWrap.appendChild(img);
         } else {
-          safeText(imgWrap, "Náhled produktu");
+          safeText(imgWrap, "SLEJDR merch");
         }
-        const body = document.createElement("div"); body.className = "product__body";
-        const name = document.createElement("h3"); name.className = "product__name"; safeText(name, p.name);
-        const priceRow = document.createElement("div"); priceRow.className = "product__price";
-        const price = document.createElement("strong"); safeText(price, p.price); priceRow.appendChild(price);
-        if (p.originalPrice) { const orig = document.createElement("s"); safeText(orig, p.originalPrice); priceRow.appendChild(orig); }
 
+        const badges = document.createElement("div");
+        badges.className = "product__badges";
         if (p.soldOut) {
-          const tag = document.createElement("span"); tag.className = "product__tag product__tag--soldout"; safeText(tag, "Vyprodáno"); body.appendChild(tag);
-        } else if (p.tag === "sale") {
-          const tag = document.createElement("span"); tag.className = "product__tag product__tag--sale"; safeText(tag, "Akce"); body.appendChild(tag);
+          const b = document.createElement("span"); b.className = "badge badge--out"; safeText(b, "Vyprodáno"); badges.appendChild(b);
+        } else if (p.oldPrice && p.oldPrice > p.price) {
+          const b = document.createElement("span"); b.className = "badge badge--sale"; safeText(b, "Sleva"); badges.appendChild(b);
+        }
+        imgWrap.appendChild(badges);
+
+        const body = document.createElement("div");
+        body.className = "product__body";
+
+        const name = document.createElement("h3"); name.className = "product__name"; safeText(name, p.name);
+        const desc = document.createElement("p"); desc.className = "product__desc"; safeText(desc, p.desc);
+
+        const vWrap = document.createElement("div");
+        vWrap.className = "product__variants";
+        p.variants.forEach((v) => {
+          const vb = document.createElement("button");
+          vb.type = "button";
+          vb.className = "v-btn";
+          safeText(vb, v.stock <= 0 || p.soldOut ? v.label + " (0)" : v.label);
+          vb.disabled = p.soldOut || v.stock <= 0;
+          vb.setAttribute("aria-pressed", selectedVariant[p.id] === v.id ? "true" : "false");
+          vb.addEventListener("click", () => {
+            selectedVariant[p.id] = v.id;
+            renderShop();
+          });
+          vWrap.appendChild(vb);
+        });
+
+        const chosen = getVariant(p, selectedVariant[p.id]) || p.variants[0];
+        const priceRow = document.createElement("div");
+        priceRow.className = "product__prices";
+        const pr = document.createElement("strong");
+        safeText(pr, formatKc(chosen ? chosen.price : p.price));
+        priceRow.appendChild(pr);
+        if (p.oldPrice && p.oldPrice > p.price) {
+          const old = document.createElement("s");
+          safeText(old, formatKc(p.oldPrice));
+          priceRow.appendChild(old);
         }
 
-        const btn = document.createElement("a");
-        btn.className = "btn btn--accent btn--sm product__btn";
-        btn.href = p.soldOut ? "#" : p.url;
-        if (!p.soldOut) { btn.target = "_blank"; btn.rel = "noopener"; }
-        safeText(btn, p.soldOut ? "Vyprodáno" : "Zobrazit produkt");
-        if (p.soldOut) { btn.setAttribute("aria-disabled", "true"); btn.style.pointerEvents = "none"; btn.style.opacity = "0.6"; }
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "btn btn--accent btn--sm";
+        addBtn.style.width = "100%";
+        addBtn.disabled = p.soldOut || !chosen || chosen.stock <= 0;
+        safeText(addBtn, p.soldOut ? "Vyprodáno" : "Přidat do košíku");
+        addBtn.addEventListener("click", () => addToCart(p.id, selectedVariant[p.id]));
 
-        body.appendChild(name); body.appendChild(priceRow); body.appendChild(btn);
-        card.appendChild(imgWrap); card.appendChild(body);
+        body.appendChild(name);
+        body.appendChild(desc);
+        body.appendChild(vWrap);
+        body.appendChild(priceRow);
+        body.appendChild(addBtn);
+        card.appendChild(imgWrap);
+        card.appendChild(body);
         grid.appendChild(card);
       });
     }
 
-    /* ======================================================================
-       6) Ankety – backend /api/vote
-       ====================================================================== */
-    function loadPollVote() {
-      try {
-        const raw = localStorage.getItem(HUB_CONFIG.polls.storageKey);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return parsed && typeof parsed === "object" ? parsed : null;
-      } catch (e) { return null; }
-    }
-    function savePollVote(optionId) {
-      try { localStorage.setItem(HUB_CONFIG.polls.storageKey, JSON.stringify({ optionId })); } catch (e) {}
-    }
+    function renderCartDrawer() {
+      const itemsEl = $("#cart-items");
+      const footEl = $("#cart-foot");
+      itemsEl.innerHTML = "";
+      footEl.innerHTML = "";
 
-    async function sendVote(payload) {
-      try {
-        const res = await fetch(HUB_CONFIG.apiBase + "/vote", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        return await res.json();
-      } catch (e) {
-        return { error: String(e) };
+      const lines = cartDetailed();
+      if (!lines.length) {
+        const p = document.createElement("p");
+        p.className = "section__hint";
+        safeText(p, "Košík je zatím prázdný. Vyber si merch nahoře.");
+        itemsEl.appendChild(p);
+        return;
       }
+
+      lines.forEach((l) => {
+        const row = document.createElement("div");
+        row.className = "cart-line";
+        const left = document.createElement("div");
+        const nm = document.createElement("div"); nm.className = "cart-line__name"; safeText(nm, l.name);
+        const meta = document.createElement("div"); meta.className = "cart-line__meta"; safeText(meta, "Velikost / varianta: " + l.variantLabel);
+        const qty = document.createElement("div"); qty.className = "cart-line__qty";
+        const minus = document.createElement("button"); minus.className = "q-btn"; minus.textContent = "−";
+        minus.addEventListener("click", () => changeQty(l.productId, l.variantId, -1));
+        const num = document.createElement("span"); safeText(num, String(l.qty));
+        const plus = document.createElement("button"); plus.className = "q-btn"; plus.textContent = "+";
+        plus.addEventListener("click", () => changeQty(l.productId, l.variantId, 1));
+        qty.appendChild(minus); qty.appendChild(num); qty.appendChild(plus);
+        left.appendChild(nm); left.appendChild(meta); left.appendChild(qty);
+
+        const right = document.createElement("div");
+        const pr = document.createElement("div"); pr.className = "cart-line__price"; safeText(pr, formatKc(l.lineTotal));
+        const rm = document.createElement("button"); rm.className = "cart-line__remove"; rm.textContent = "Odebrat";
+        rm.addEventListener("click", () => removeLine(l.productId, l.variantId));
+        right.appendChild(pr); right.appendChild(rm);
+
+        row.appendChild(left); row.appendChild(right);
+        itemsEl.appendChild(row);
+      });
+
+      const sub = cartSubtotal();
+      const s1 = document.createElement("div"); s1.className = "sum-row";
+      s1.innerHTML = "<span>Mezisoučet</span><strong>" + formatKc(sub) + "</strong>";
+
+      const note = document.createElement("p");
+      note.className = "section__hint";
+      safeText(note, "Doprava a platba se dopočítá v pokladně.");
+
+      const go = document.createElement("button");
+      go.className = "btn btn--accent";
+      go.style.width = "100%";
+      go.textContent = "Pokračovat k objednávce";
+      go.addEventListener("click", () => openCheckout());
+
+      footEl.appendChild(s1);
+      footEl.appendChild(note);
+      footEl.appendChild(go);
     }
 
-    function renderPollCard(poll, isActive) {
-      const card = document.createElement("article"); card.className = "card";
-      const head = document.createElement("div");
-      head.style.display = "flex"; head.style.alignItems = "center"; head.style.justifyContent = "space-between"; head.style.gap = "10px";
-      const title = document.createElement("h3"); title.className = "section__title"; title.style.fontSize = "1.05rem"; safeText(title, poll.question);
-      const badge = document.createElement("span");
-      badge.className = "poll__badge " + (isActive ? "poll__badge--active" : "poll__badge--ended");
-      safeText(badge, isActive ? "Aktivní" : "Ukončená");
-      head.appendChild(title); head.appendChild(badge);
+    function openCart() {
+      $("#cart-drawer").classList.add("is-open");
+      $("#overlay").classList.add("is-open");
+    }
+    function closeCart() {
+      $("#cart-drawer").classList.remove("is-open");
+      $("#overlay").classList.remove("is-open");
+    }
 
-      const list = document.createElement("div"); list.className = "poll";
-      const stored = isActive ? loadPollVote() : null;
-      const votedId = stored ? stored.optionId : null;
-      const totalVotes = poll.options.reduce((sum, o) => sum + o.votes + (votedId === o.id ? 1 : 0), 0);
+    /* ---------- Checkout ---------- */
+    let checkoutShipping = HUB_CONFIG.shop.shipping[1].id;
+    let checkoutPayment = HUB_CONFIG.shop.payments[0].id;
 
-      poll.options.forEach((opt) => {
+    function shippingById(id) {
+      return HUB_CONFIG.shop.shipping.find((s) => s.id === id) || HUB_CONFIG.shop.shipping[0];
+    }
+
+    function openCheckout() {
+      if (!cart.length) {
+        showToast("Nejdřív si něco přidej do košíku.");
+        return;
+      }
+      closeCart();
+      renderCheckoutForm();
+      $("#checkout-modal").classList.add("is-open");
+    }
+
+    function closeCheckout() {
+      $("#checkout-modal").classList.remove("is-open");
+    }
+
+    function renderCheckoutForm() {
+      const body = $("#checkout-body");
+      body.innerHTML = "";
+
+      const form = document.createElement("form");
+      form.className = "form";
+      form.noValidate = true;
+
+      const row1 = document.createElement("div"); row1.className = "form-row";
+      const fName = makeField("Jméno a příjmení *", "input", "name", "Jan Novák", "text");
+      const fEmail = makeField("E-mail *", "input", "email", "tvuj@email.cz", "email");
+      row1.appendChild(fName); row1.appendChild(fEmail);
+
+      const row2 = document.createElement("div"); row2.className = "form-row";
+      const fPhone = makeField("Telefon (nepovinné)", "input", "phone", "777 123 456", "tel");
+      const fAddr = makeField("Adresa / výdejní místo *", "input", "address", "Ulice 1, Město / Zásilkovna", "text");
+      row2.appendChild(fPhone); row2.appendChild(fAddr);
+
+      const shipField = document.createElement("div"); shipField.className = "field";
+      const shipLabel = document.createElement("label"); shipLabel.textContent = "Doprava";
+      const shipSel = document.createElement("select"); shipSel.name = "shipping";
+      HUB_CONFIG.shop.shipping.forEach((s) => {
+        const o = document.createElement("option");
+        o.value = s.id; o.textContent = s.name;
+        if (s.id === checkoutShipping) o.selected = true;
+        shipSel.appendChild(o);
+      });
+      shipSel.addEventListener("change", () => {
+        checkoutShipping = shipSel.value;
+        updateCheckoutSummary();
+      });
+      shipField.appendChild(shipLabel); shipField.appendChild(shipSel);
+
+      const payField = document.createElement("div"); payField.className = "field";
+      const payLabel = document.createElement("label"); payLabel.textContent = "Platba";
+      const paySel = document.createElement("select"); paySel.name = "payment";
+      HUB_CONFIG.shop.payments.forEach((p) => {
+        const o = document.createElement("option");
+        o.value = p.id; o.textContent = p.name;
+        if (p.id === checkoutPayment) o.selected = true;
+        paySel.appendChild(o);
+      });
+      paySel.addEventListener("change", () => {
+        checkoutPayment = paySel.value;
+        updateCheckoutSummary();
+      });
+      payField.appendChild(payLabel); payField.appendChild(paySel);
+
+      const noteField = document.createElement("div"); noteField.className = "field";
+      const noteLabel = document.createElement("label"); noteLabel.textContent = "Poznámka (nepovinné)";
+      const noteTa = document.createElement("textarea"); noteTa.name = "note"; noteTa.rows = 2;
+      noteField.appendChild(noteLabel); noteField.appendChild(noteTa);
+
+      // Honeypot proti botům
+      const hp = document.createElement("input");
+      hp.type = "text"; hp.name = "website"; hp.className = "hp"; hp.tabIndex = -1; hp.autocomplete = "off";
+
+      const summary = document.createElement("div");
+      summary.id = "checkout-summary";
+      summary.style.cssText = "padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.02);";
+
+      const submit = document.createElement("button");
+      submit.type = "submit";
+      submit.className = "btn btn--accent";
+      submit.style.width = "100%";
+      submit.textContent = "Odeslat objednávku";
+
+      form.appendChild(row1); form.appendChild(row2);
+      form.appendChild(shipField); form.appendChild(payField);
+      form.appendChild(noteField); form.appendChild(hp);
+      form.appendChild(summary); form.appendChild(submit);
+
+      function makeField(labelTxt, tag, name, placeholder, type) {
+        const f = document.createElement("div"); f.className = "field";
+        const l = document.createElement("label"); l.textContent = labelTxt;
+        const inp = document.createElement("input");
+        inp.className = "input"; inp.name = name; inp.placeholder = placeholder; inp.type = type || "text";
+        f.appendChild(l); f.appendChild(inp);
+        return f;
+      }
+
+      function updateCheckoutSummary() {
+        const sub = cartSubtotal();
+        const sh = shippingById(checkoutShipping);
+        let extra = sh.price;
+        if (checkoutPayment === "dobirka") extra += 39;
+        const total = sub + extra;
+        summary.innerHTML = "";
+        const r1 = document.createElement("div"); r1.className = "sum-row";
+        safeText(r1, ""); r1.innerHTML = "<span>Produkty</span><strong>" + formatKc(sub) + "</strong>";
+        const r2 = document.createElement("div"); r2.className = "sum-row";
+        r2.innerHTML = "<span>Doprava</span><strong>" + formatKc(sh.price) + "</strong>";
+        const r3 = document.createElement("div"); r3.className = "sum-row sum-row--total";
+        r3.innerHTML = "<span>Celkem k úhradě</span><strong>" + formatKc(total) + "</strong>";
+        summary.appendChild(r1); summary.appendChild(r2);
+        if (checkoutPayment === "dobirka") {
+          const rp = document.createElement("div"); rp.className = "sum-row";
+          rp.innerHTML = "<span>Dobírka</span><strong>+39 Kč</strong>";
+          summary.appendChild(rp);
+        }
+        summary.appendChild(r3);
+      }
+      updateCheckoutSummary();
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        if (fd.get("website")) return; // bot
+
+        const name = String(fd.get("name") || "").trim();
+        const email = String(fd.get("email") || "").trim();
+        const address = String(fd.get("address") || "").trim();
+        if (name.length < 2 || !email.includes("@") || address.length < 4) {
+          showToast("Vyplň prosím jméno, platný e-mail a adresu.");
+          return;
+        }
+
+        submit.disabled = true;
+        submit.textContent = "Odesílám objednávku…";
+
+        const lines = cartDetailed();
+        const sh = shippingById(checkoutShipping);
+        const dobirkaFee = checkoutPayment === "dobirka" ? 39 : 0;
+        const total = cartSubtotal() + sh.price + dobirkaFee;
+
+        const payload = {
+          items: lines.map((l) => ({ sku: l.sku, variant: l.variantId, qty: l.qty, name: l.name, variantLabel: l.variantLabel, unitPrice: l.unitPrice })),
+          customer: {
+            name, email,
+            phone: String(fd.get("phone") || "").trim(),
+            address,
+            note: String(fd.get("note") || "").trim()
+          },
+          shipping: sh.id,
+          shippingName: sh.name,
+          payment: checkoutPayment,
+          total
+        };
+
+        // 1) Discord notifikace (pokud je nastavená)
+        if (HUB_CONFIG.shop.discordWebhookUrl) {
+          try {
+            await fetch(HUB_CONFIG.shop.discordWebhookUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                content: `🛒 **Nová objednávka merchu!**\n**Jméno:** ${name}\n**E-mail:** ${email}\n**Adresa:** ${address}\n**Doprava:** ${sh.name}\n**Platba:** ${checkoutPayment}\n**Celkem:** ${formatKc(total)}\n**Položky:** ${lines.map((l) => `${l.qty}× ${l.name} (${l.variantLabel})`).join(", ")}`
+              })
+            });
+          } catch (e) {}
+        }
+
+        // 2) Backend /api/order
+        let orderId = "SLJ-" + Date.now().toString(36).toUpperCase().slice(-6);
+        try {
+          const res = await fetch(HUB_CONFIG.shop.orderEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.orderId) orderId = data.orderId;
+          }
+        } catch (e) {
+          // i bez backendu objednávka proběhne (Discord / potvrzení níže)
+        }
+
+        cart = [];
+        saveCart();
+        updateCartUI();
+        showOrderSuccess(orderId, payload, total);
+      });
+
+      body.appendChild(form);
+    }
+
+    function showOrderSuccess(orderId, payload, total) {
+      const body = $("#checkout-body");
+      body.innerHTML = "";
+
+      const box = document.createElement("div");
+      box.className = "order-box";
+      const h = document.createElement("h4");
+      h.textContent = "Díky! Objednávka byla odeslaná ✅";
+      const codeP = document.createElement("p");
+      codeP.textContent = "Číslo objednávky: ";
+      const code = document.createElement("span");
+      code.className = "order-code";
+      code.textContent = orderId;
+      codeP.appendChild(code);
+
+      const info = document.createElement("p");
+      info.style.fontSize = ".9rem";
+      info.textContent = "Celkem k úhradě: " + formatKc(total) + " (" + payload.shippingName + ")";
+
+      box.appendChild(h);
+      box.appendChild(codeP);
+      box.appendChild(info);
+
+      if (payload.payment === "prevod") {
+        const bankP = document.createElement("p");
+        bankP.style.fontSize = ".88rem";
+        bankP.style.marginTop = "10px";
+        bankP.innerHTML = `<strong>Platební údaje:</strong><br>Účet: ${HUB_CONFIG.shop.bank.account}<br>Částka: ${formatKc(total)}<br>Variabilní symbol: ${orderId.replace(/\D/g, "").slice(0, 10) || "1"}<br>Zpráva pro příjemce: Objednávka ${orderId}`;
+        box.appendChild(bankP);
+      } else if (payload.payment === "dobirka") {
+        const p = document.createElement("p");
+        p.style.fontSize = ".88rem";
+        p.textContent = "Zásilku zaplatíš při převzetí (dobírka).";
+        box.appendChild(p);
+      } else {
+        const p = document.createElement("p");
+        p.style.fontSize = ".88rem";
+        p.textContent = "Ozveme se ti na e-mail s domluvou osobního předání.";
+        box.appendChild(p);
+      }
+
+      const closeBtn = document.createElement("button");
+      closeBtn.className = "btn btn--accent";
+      closeBtn.style.marginTop = "14px";
+      closeBtn.style.width = "100%";
+      closeBtn.textContent = "Zavřít";
+      closeBtn.addEventListener("click", () => {
+        closeCheckout();
+        renderCheckoutForm();
+      });
+
+      box.appendChild(closeBtn);
+      body.appendChild(box);
+    }
+
+    /* ---------- Social, ankety, bio ---------- */
+    function renderSocial() {
+      const grid = $("#social-grid");
+      grid.innerHTML = "";
+      HUB_CONFIG.socialFeed.forEach((p) => {
+        const c = document.createElement("article");
+        c.className = "social-card";
+        const top = document.createElement("div");
+        top.style.cssText = "display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);";
+        safeText(top, (p.platform === "instagram" ? "Instagram" : "TikTok") + " · " + p.time);
+        const txt = document.createElement("p");
+        txt.style.margin = "0";
+        safeText(txt, p.text);
+        const a = document.createElement("a");
+        a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+        a.style.cssText = "color:var(--accent);font-weight:700;font-size:.85rem;text-decoration:none;";
+        a.textContent = "Zobrazit →";
+        c.appendChild(top); c.appendChild(txt); c.appendChild(a);
+        grid.appendChild(c);
+      });
+    }
+
+    function renderPolls() {
+      const grid = $("#polls-grid");
+      grid.innerHTML = "";
+      const poll = HUB_CONFIG.polls.active;
+      if (!poll) return;
+
+      let voted = null;
+      try { voted = JSON.parse(localStorage.getItem(HUB_CONFIG.polls.storageKey) || "null"); } catch (e) {}
+
+      const card = document.createElement("div");
+      card.className = "card";
+      const h = document.createElement("h3");
+      h.className = "section__title";
+      safeText(h, poll.question);
+
+      const total = poll.options.reduce((s, o) => s + o.votes + (voted === o.id ? 1 : 0), 0);
+      const list = document.createElement("div");
+      list.className = "poll";
+
+      poll.options.forEach((o) => {
         const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "poll__option";
-        if (votedId === opt.id) btn.setAttribute("aria-pressed", "true");
-        if (!isActive || votedId) btn.disabled = true;
+        btn.type = "button";
+        btn.className = "poll__option";
+        btn.disabled = !!voted;
+        const votes = o.votes + (voted === o.id ? 1 : 0);
+        const pct = total ? Math.round((votes / total) * 100) : 0;
 
-        const fill = document.createElement("span"); fill.className = "poll__fill";
-        const votes = opt.votes + (votedId === opt.id ? 1 : 0);
-        const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+        const fill = document.createElement("span");
+        fill.className = "poll__fill";
         fill.style.width = pct + "%";
 
-        const label = document.createElement("span"); label.className = "poll__label"; safeText(label, opt.text);
-        const pctEl = document.createElement("span"); pctEl.className = "poll__pct"; safeText(pctEl, pct + " %");
+        const label = document.createElement("span");
+        safeText(label, o.text);
+        const pctEl = document.createElement("span");
+        safeText(pctEl, pct + " % (" + votes + ")");
 
         btn.appendChild(fill); btn.appendChild(label); btn.appendChild(pctEl);
-
-        if (isActive && !votedId) {
-          btn.addEventListener("click", async () => {
-            const last = Number(localStorage.getItem("last_submit") || 0);
-            if (Date.now() - last < 30000) { showToast("Počkej chvíli před dalším hlasem."); return; }
-            localStorage.setItem("last_submit", String(Date.now()));
-            savePollVote(opt.id);
-            showToast("Hlas uložen. Díky!");
+        if (!voted) {
+          btn.addEventListener("click", () => {
+            try { localStorage.setItem(HUB_CONFIG.polls.storageKey, JSON.stringify(o.id)); } catch (e) {}
+            fetch(HUB_CONFIG.apiBase + "/vote", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ type: "poll", pollId: poll.id, optionId: o.id })
+            }).catch(() => {});
+            showToast("Díky za hlas!");
             renderPolls();
-            await sendVote({ type: "poll", pollId: poll.id, optionId: opt.id });
           });
         }
         list.appendChild(btn);
       });
 
-      const meta = document.createElement("p"); meta.className = "poll__meta";
-      safeText(meta, totalVotes + " hlasů celkem" + (votedId ? " · hlasováno" : ""));
-      card.appendChild(head); card.appendChild(list); card.appendChild(meta);
-      return card;
+      card.appendChild(h); card.appendChild(list); grid.appendChild(card);
     }
 
-    function renderPolls() {
-      const grid = $("#polls-grid"); grid.innerHTML = "";
-      if (HUB_CONFIG.polls.active) grid.appendChild(renderPollCard(HUB_CONFIG.polls.active, true));
-      HUB_CONFIG.polls.archived.forEach((poll) => grid.appendChild(renderPollCard(poll, false)));
-    }
-
-    /* ======================================================================
-       7) Spolupráce + bio
-       ====================================================================== */
     function renderCollab() {
-      const platforms = $("#collab-platforms"); platforms.innerHTML = "";
-      HUB_CONFIG.collab.platforms.forEach((p) => {
-        const tag = document.createElement("span"); tag.className = "platform-tag"; safeText(tag, p); platforms.appendChild(tag);
-      });
       safeText($("#collab-email"), HUB_CONFIG.collab.email);
-      const copyBtn = $("#copy-email");
-      copyBtn.addEventListener("click", async () => {
-        const email = HUB_CONFIG.collab.email;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(email);
-          else {
-            const ta = document.createElement("textarea"); ta.value = email; ta.style.position = "fixed"; ta.style.opacity = "0";
-            document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
-          }
-          showToast("E-mail zkopírován do schránky.");
-        } catch (e) { showToast("Kopírování se nepodařilo. Označ e-mail ručně."); }
-      });
-    }
-
-    function renderBio() {
       safeText($("#bio-text"), HUB_CONFIG.creator.bio);
-      const facts = $("#bio-facts"); facts.innerHTML = "";
-      const rows = [
-        ["Přezdívka", HUB_CONFIG.creator.name],
-        ["Hlavní kanál od", HUB_CONFIG.creator.started.main],
-        ["Kanály", HUB_CONFIG.channels.filter((c) => c.active).map((c) => c.name).join(", ")],
-        ["E-mail pro spolupráce", HUB_CONFIG.collab.email]
-      ];
-      rows.forEach(([label, value]) => {
-        const row = document.createElement("div"); row.className = "bio-fact";
-        const l = document.createElement("span"); safeText(l, label);
-        const v = document.createElement("span"); safeText(v, value);
-        row.appendChild(l); row.appendChild(v); facts.appendChild(row);
+      $("#copy-email").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(HUB_CONFIG.collab.email);
+          showToast("E-mail zkopírován!");
+        } catch (e) {
+          showToast("E-mail: " + HUB_CONFIG.collab.email);
+        }
       });
     }
 
-    /* ======================================================================
-       Inicializace
-       ====================================================================== */
-    function init() {
-      renderFollowers();
-      renderLive();
-      setupCatalogControls();
-      renderSocialFeed();
-      renderMerch();
-      renderPolls();
-      renderCollab();
-      renderBio();
-      renderTicker(HUB_CONFIG.ticker.items);
-      loadCatalogFromApi();
-    }
-    init();
+    /* ---------- Eventy ---------- */
+    $("#cart-fab").addEventListener("click", openCart);
+    $("#open-cart-top").addEventListener("click", openCart);
+    $("#close-cart").addEventListener("click", closeCart);
+    $("#overlay").addEventListener("click", closeCart);
+    $("#close-checkout").addEventListener("click", closeCheckout);
+    $("#checkout-modal").addEventListener("click", (e) => {
+      if (e.target === $("#checkout-modal")) closeCheckout();
+    });
+
+    $("#catalog-filters").addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      catState.type = b.dataset.ftype;
+      catState.visible = 6;
+      $$(".chip", $("#catalog-filters")).forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      renderCatalog();
+    });
+    $("#catalog-more").addEventListener("click", () => {
+      catState.visible += 6;
+      renderCatalog();
+    });
+
+    /* ---------- Init ---------- */
+    renderFollowers();
+    renderLive();
+    renderTicker(HUB_CONFIG.ticker);
+    renderShop();
+    updateCartUI();
+    renderSocial();
+    renderPolls();
+    renderCollab();
+    loadCatalog();
   </script>
 </body>
 </html>
